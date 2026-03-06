@@ -1,0 +1,74 @@
+; Swedish exceptions dictionary for RHVoice
+; The file must be in UTF-8.
+; Format: word=pronunciation (phonemic)
+; Or: word/i (spell as individual letters)
+;
+; Common words with irregular pronunciation
+
+; --- Pronoun reductions ---
+; "mig" is pronounced /mej/ in standard Swedish
+mig=mej
+; "dig" is pronounced /dej/
+dig=dej
+; "sig" is pronounced /sej/
+sig=sej
+; "de" is pronounced /dom/
+de=dom
+; "dem" is pronounced /dom/
+dem=dom
+
+; --- Common contractions ---
+; "och" → colloquial /å/
+och=å
+; "jag" → colloquial /ja/
+jag=ja
+; "någon" → /nån/
+någon=nån
+; "något" → /nåt/
+något=nåt
+; "några" → /nåra/
+några=nåra
+; "sedan" → /sen/
+sedan=sen
+; "redan" → /ren/ (colloquial) or /redan/ (formal)
+; Using formal here
+; "sig" in "sig" → /sej/ (already covered above)
+
+; --- Common abbreviations ---
+; Spell these letter by letter
+tv/i
+pc/i
+cd/i
+dvd/i
+sms/i
+mms/i
+usb/i
+url/i
+pdf/i
+gps/i
+eu/i
+fn/i
+usa/i
+hd/i
+sd/i
+ai/i
+it/i
+vd/i
+hr/i
+pr/i
+
+; --- Foreign words and loanwords ---
+; Words where Swedish G2P would fail
+juice=jos
+team=tim
+jeans=jins
+mail=mejl
+e-mail=imejl
+mejl=mejl
+webb=vebb
+app=app
+chef=scheff
+
+; --- Place names ---
+göteborg=jöteborg
+malmö=malmö

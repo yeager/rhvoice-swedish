@@ -1,0 +1,58 @@
+# Swedish stress rules for RHVoice
+# Copyright (C) 2026 Daniel Nylander
+# License: LGPL-2.1+
+
+# Swedish stress is typically on the first syllable (unlike e.g. French)
+# Exceptions: loanwords, some prefixes (be-, för-, ge-)
+
+define UnstressedVowelPhonem [a | aa | e | ee | i | ii | o | oo | u | uu | y | yy | ao | aoo | ae | aee | oe | oee ] ;
+
+define setStress [a:a1|
+aa:aa1|
+e:e1|
+ee:ee1|
+i:i1|
+ii:ii1|
+o:o1|
+oo:oo1|
+u:u1|
+uu:uu1|
+y:y1|
+yy:yy1|
+ao:ao1|
+aoo:aoo1|
+ae:ae1|
+aee:aee1|
+oe:oe1|
+oee:oee1
+];
+
+# Primary stress on first vowel (default Swedish stress)
+define procStressG2p setStress @-> ||
+_ \UnstressedVowelPhonem+ UnstressedVowelPhonem+ .#.,
+_ \UnstressedVowelPhonem+ UnstressedVowelPhonem+ \UnstressedVowelPhonem+ .#.,
+.#. \UnstressedVowelPhonem+ _ \UnstressedVowelPhonem+ .#.;
+
+define procStressLseq setStress @-> ||
+_ \UnstressedVowelPhonem+ .#.,
+_  .#.;
+
+define procStress2 [a:a0|
+aa:aa0|
+e:e0|
+ee:ee0|
+i:i0|
+ii:ii0|
+o:o0|
+oo:oo0|
+u:u0|
+uu:uu0|
+y:y0|
+yy:yy0|
+ao:ao0|
+aoo:aoo0|
+ae:ae0|
+aee:aee0|
+oe:oe0|
+oee:oee0
+] @-> || _ ;

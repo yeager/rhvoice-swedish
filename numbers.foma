@@ -1,0 +1,31 @@
+# Swedish number verbalization for RHVoice
+# Copyright (C) 2026 Daniel Nylander <daniel@danielnylander.se>
+# License: LGPL-2.1+
+
+define NZDigit 1|2|3|4|5|6|7|8|9 ;
+define Digit %0|NZDigit ;
+define Number Digit Digit^<16 ;
+
+define Insertzeros [%0] -> noll || [.#. | [.#. %0+]] _ ;
+define InsertThousands [..] -> tusen || Digit _ Digit^3 .#. ;
+define InsertMillions [..] -> miljoner || Digit _ Digit^3 tusen ;
+
+define RemoveSkippedParts %0 %0 %0 [tusen|miljoner] -> 0 ;
+
+define Units [%0:0] | [1:ett] | [2:två] | [3:tre] | [4:fyra] | [5:fem] | [6:sex] | [7:sju] | [8:åtta] | [9:nio] ;
+
+define Teens 1:0 [[%0:tio] | [1:elva] | [2:tolv] | [3:tretton] | [4:fjorton] | [5:femton] | [6:sexton] | [7:sjutton] | [8:arton] | [9:nitton]] ;
+
+define Tens [%0:0] | [2:tjugo] | [3:trettio] | [4:fyrtio] | [5:femtio] | [6:sextio] | [7:sjuttio] | [8:åttio] | [9:nittio] ;
+
+define Hundreds [%0:0] | [1:hundra] | [2:tvåhundra] | [3:trehundra] | [4:fyrahundra] | [5:femhundra] | [6:sexhundra] | [7:sjuhundra] | [8:åttahundra] | [9:niohundra] ;
+
+define UpToThousand %0:noll .P. [[(Hundreds) Teens] | [((Hundreds) Tens) Units]] ;
+
+define DigitsToWords UpToThousand @-> ;
+
+define ProcNumber Number .o. Insertzeros .o. InsertThousands .o. InsertMillions .o. RemoveSkippedParts .o. DigitsToWords ;
+
+define ProcNumChar [%-:minus] | [%+:plus] | [%.:punkt] | [%,:komma] ;
+
+regex ProcNumChar | ProcNumber ;

@@ -1,0 +1,55 @@
+# Swedish Syllabification Rules
+# For RHVoice TTS engine
+# Copyright (C) 2026 Daniel Nylander
+
+# ===================================================================
+# BASIC PRINCIPLE: Onset Maximization
+# ===================================================================
+# Swedish syllabification follows the maximal onset principle:
+# - Consonants between vowels are assigned to the following syllable
+#   if they form a valid Swedish onset.
+# - Otherwise, the break occurs earlier.
+
+# ===================================================================
+# VALID SWEDISH ONSETS (initial consonant clusters)
+# ===================================================================
+# Single: all consonants can start a syllable
+# Two-consonant:
+#   pl, pr, bl, br
+#   tr, dr
+#   kl, kr, kn, kv
+#   gl, gr, gn
+#   fl, fr, fj, fn
+#   sl, sm, sn, sp, st, sv, sk, sj
+#   tj, dj
+#   vr
+# Three-consonant:
+#   spl, spr, str, skr, skl
+
+# ===================================================================
+# SYLLABIFICATION PATTERNS
+# ===================================================================
+# V.CV     → mat.a       (single C goes with next syllable)
+# V.CCV    → ba.stu      (valid CC onset goes with next syllable)
+# VC.CV    → hus.tak     (if CC not a valid onset, split)
+# VC.CCV   → in.ström    (keep valid onset)
+# V.CCCV   → a.stro      (if CCC is valid onset)
+# VCC.CV   → fönst.ra    (split at invalid point)
+
+# ===================================================================
+# COMPOUND WORD BOUNDARIES
+# ===================================================================
+# Swedish has extensive compounding. Syllable breaks should respect
+# morpheme boundaries where possible:
+#   fotboll → fot.boll (not fo.tboll)
+#   hushåll → hus.håll
+# This requires morphological analysis beyond basic G2P.
+# The userdict can help with common compounds.
+
+# ===================================================================
+# IMPLEMENTATION
+# ===================================================================
+# The syl.foma file implements a simple vowel-based rule:
+# Insert syllable break before any consonant sequence between vowels.
+# This is a basic implementation; Swedish compound words may need
+# dictionary-based syllabification for accuracy.

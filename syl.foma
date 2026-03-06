@@ -1,0 +1,12 @@
+# Swedish syllabification rules for RHVoice
+# Copyright (C) 2026 Daniel Nylander <daniel@danielnylander.se>
+# License: LGPL-2.1+
+
+define Vowel a0 | a1 | aa0 | aa1 | e0 | e1 | ee0 | ee1 | i0 | i1 | ii0 | ii1 | o0 | o1 | oo0 | oo1 | u0 | u1 | uu0 | uu1 | y0 | y1 | yy0 | yy1 | ao0 | ao1 | aoo0 | aoo1 | ae0 | ae1 | aee0 | aee1 | oe0 | oe1 | oee0 | oee1 ;
+define Onset1 b | d | f | g | h | j | k | l | m | n | p | r | s | t | v | sj | tj ;
+define Cons Onset1 | ng | rt | rd | rn | rl | rs ;
+define Onset2 [b r] | [b l] | [d r] | [f r] | [f l] | [g r] | [g l] | [k r] | [k l] | [k v] | [p r] | [p l] | [s k] | [s l] | [s m] | [s n] | [s p] | [s t] | [s v] | [t r] | [t v] ;
+define Onset3 [s k r] | [s p r] | [s t r] | [s p l] | [s k v] ;
+define Onset 0 | Onset1 | Onset2 | Onset3 ;
+
+regex [Vowel Cons*] @> ... "." || _ [Onset Vowel] ;

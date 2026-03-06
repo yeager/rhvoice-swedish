@@ -1,0 +1,9 @@
+# Swedish letter-by-letter spelling for RHVoice
+# Copyright (C) 2026 Daniel Nylander <daniel@danielnylander.se>
+# License: LGPL-2.1+
+
+define Letter [a:a] | [A:a] | [å:å] | [Å:å] | [ä:ä] | [Ä:ä] | [b:be] | [B:be] | [c:se] | [C:se] | [d:de] | [D:de] | [e:e] | [E:e] | [f:eff] | [F:eff] | [g:ge] | [G:ge] | [h:hå] | [H:hå] | [i:i] | [I:i] | [j:ji] | [J:ji] | [k:kå] | [K:kå] | [l:ell] | [L:ell] | [m:emm] | [M:emm] | [n:enn] | [N:enn] | [o:o] | [O:o] | [ö:ö] | [Ö:ö] | [p:pe] | [P:pe] | [q:ku] | [Q:ku] | [r:ärr] | [R:ärr] | [s:ess] | [S:ess] | [t:te] | [T:te] | [u:u] | [U:u] | [v:ve] | [V:ve] | [w:{dubbelt ve}] | [W:{dubbelt ve}] | [x:eks] | [X:eks] | [y:y] | [Y:y] | [z:säta] | [Z:säta] ;
+define Digit [%0:noll] | [1:ett] | [2:två] | [3:tre] | [4:fyra] | [5:fem] | [6:sex] | [7:sju] | [8:åtta] | [9:nio] ;
+define Punctuation [%,:komma] | [%.:punkt] | [%?:frågetecken] | [%!:utropstecken] | [%::kolon] | [%;:semikolon] | [%-:bindestreck] ;
+
+regex Letter | Digit | Punctuation ;

@@ -1,0 +1,102 @@
+<phonemes>
+  <!-- Swedish Phoneme Inventory for RHVoice -->
+  <!-- Vowels: short and long variants -->
+  <!-- vheight: 1=low, 2=mid, 3=high -->
+  <!-- vfront: 1=back, 2=central, 3=front -->
+  <!-- vrnd: + = rounded, - = unrounded -->
+  <!-- vlng: s = short, l = long -->
+
+  <!-- /a/ short open front unrounded (as in "katt") -->
+  <phoneme name="a" vc="+" vheight="1" vfront="2" vrnd="-" vlng="s"/>
+  <!-- /aː/ long open front unrounded (as in "far") -->
+  <phoneme name="aa" vc="+" vheight="1" vfront="2" vrnd="-" vlng="l"/>
+
+  <!-- /ɛ/ short mid front unrounded (as in "keps") -->
+  <phoneme name="e" vc="+" vheight="2" vfront="3" vrnd="-" vlng="s"/>
+  <!-- /eː/ long close-mid front unrounded (as in "ek") -->
+  <phoneme name="ee" vc="+" vheight="2" vfront="3" vrnd="-" vlng="l"/>
+
+  <!-- /ɪ/ short near-high front unrounded (as in "fin") -->
+  <phoneme name="i" vc="+" vheight="3" vfront="3" vrnd="-" vlng="s"/>
+  <!-- /iː/ long high front unrounded (as in "bi") -->
+  <phoneme name="ii" vc="+" vheight="3" vfront="3" vrnd="-" vlng="l"/>
+
+  <!-- /ɔ/ short mid back rounded (as in "lock") -->
+  <phoneme name="o" vc="+" vheight="2" vfront="1" vrnd="+" vlng="s"/>
+  <!-- /uː/ long high back rounded (as in "bo") — Swedish 'o' long = [uː] -->
+  <phoneme name="oo" vc="+" vheight="3" vfront="1" vrnd="+" vlng="l"/>
+
+  <!-- /ɵ/ short mid central rounded (as in "buss") -->
+  <phoneme name="u" vc="+" vheight="2" vfront="2" vrnd="+" vlng="s"/>
+  <!-- /ʉː/ long high central rounded (as in "hus") -->
+  <phoneme name="uu" vc="+" vheight="3" vfront="2" vrnd="+" vlng="l"/>
+
+  <!-- /ʏ/ short near-high front rounded (as in "bygg") -->
+  <phoneme name="y" vc="+" vheight="3" vfront="3" vrnd="+" vlng="s"/>
+  <!-- /yː/ long high front rounded (as in "by") -->
+  <phoneme name="yy" vc="+" vheight="3" vfront="3" vrnd="+" vlng="l"/>
+
+  <!-- /ɔ/ short back rounded — å short (as in "ått") -->
+  <phoneme name="ao" vc="+" vheight="2" vfront="1" vrnd="+" vlng="s"/>
+  <!-- /oː/ long mid back rounded — å long (as in "åk") -->
+  <phoneme name="aoo" vc="+" vheight="2" vfront="1" vrnd="+" vlng="l"/>
+
+  <!-- /ɛ/ short front unrounded — ä short (as in "häst") -->
+  <phoneme name="ae" vc="+" vheight="2" vfront="3" vrnd="-" vlng="s"/>
+  <!-- /ɛː/ long mid front unrounded — ä long (as in "ät") -->
+  <phoneme name="aee" vc="+" vheight="2" vfront="3" vrnd="-" vlng="l"/>
+
+  <!-- /œ/ short front rounded — ö short (as in "stöt") -->
+  <phoneme name="oe" vc="+" vheight="2" vfront="3" vrnd="+" vlng="s"/>
+  <!-- /øː/ long front rounded — ö long (as in "öl") -->
+  <phoneme name="oee" vc="+" vheight="2" vfront="3" vrnd="+" vlng="l"/>
+
+  <!-- Consonants -->
+  <!-- Stops -->
+  <phoneme name="p" vc="-" son="-" cont="-" ctype="s" cplace="b" clab="+" cvox="-" cpal="-" vpair="b"/>
+  <phoneme name="b" vc="-" son="-" cont="-" ctype="s" cplace="b" clab="+" cvox="+" cpal="-" vpair="p"/>
+  <phoneme name="t" vc="-" son="-" cont="-" ctype="s" cor="+" cplace="a" cvox="-" cpal="-" vpair="d"/>
+  <phoneme name="d" vc="-" son="-" cont="-" ctype="s" cor="+" cplace="a" cvox="+" cpal="-" vpair="t"/>
+  <phoneme name="k" vc="-" son="-" cont="-" ctype="s" cplace="v" cvox="-" cpal="-" vpair="g"/>
+  <phoneme name="g" vc="-" son="-" cont="-" ctype="s" cplace="v" cvox="+" cpal="-" vpair="k"/>
+
+  <!-- Fricatives -->
+  <phoneme name="f" vc="-" son="-" cont="+" ctype="f" cplace="l" clab="+" cvox="-" vpair="v"/>
+  <phoneme name="v" vc="-" son="-" cont="+" ctype="f" cplace="l" clab="+" cvox="+" vpair="f" cpal="-"/>
+  <phoneme name="s" vc="-" son="-" cont="+" ctype="f" csib="+" cor="+" cplace="a" cvox="-" cpal="-"/>
+  <phoneme name="h" vc="-" son="-" cont="+" ctype="f" cplace="g" cvox="-"/>
+
+  <!-- sj-sound /ɧ/ (Swedish-specific: simultaneous velar+labial fricative) -->
+  <phoneme name="sj" vc="-" son="-" cont="+" ctype="f" cplace="v" cvox="-" cpal="-"/>
+
+  <!-- tj-sound /ɕ/ (voiceless alveolo-palatal fricative) -->
+  <phoneme name="tj" vc="-" son="-" cont="+" ctype="f" csib="+" cor="+" cplace="p" cvox="-" cpal="+"/>
+
+  <!-- Retroflex consonants (from r + dental assimilation) -->
+  <!-- /ʈ/ voiceless retroflex stop (rt) -->
+  <phoneme name="rt" vc="-" son="-" cont="-" ctype="s" cor="+" cplace="p" cvox="-" cpal="-" vpair="rd"/>
+  <!-- /ɖ/ voiced retroflex stop (rd) -->
+  <phoneme name="rd" vc="-" son="-" cont="-" ctype="s" cor="+" cplace="p" cvox="+" cpal="-" vpair="rt"/>
+  <!-- /ɳ/ retroflex nasal (rn) -->
+  <phoneme name="rn" vc="-" son="+" cont="-" ctype="n" cor="+" cplace="p" cvox="+" cpal="-"/>
+  <!-- /ɭ/ retroflex lateral (rl) -->
+  <phoneme name="rl" vc="-" son="+" cont="+" ctype="l" cor="+" cplace="p" cvox="+"/>
+  <!-- /ʂ/ voiceless retroflex fricative (rs) -->
+  <phoneme name="rs" vc="-" son="-" cont="+" ctype="f" csib="+" cor="+" cplace="p" cvox="-" cpal="-"/>
+
+  <!-- Nasals -->
+  <phoneme name="m" vc="-" son="+" cont="-" ctype="n" cplace="l" clab="+" cvox="+" cpal="-"/>
+  <phoneme name="n" vc="-" son="+" cont="-" ctype="n" cor="+" cplace="a" cvox="+" cpal="-"/>
+  <!-- /ŋ/ velar nasal (ng) -->
+  <phoneme name="ng" vc="-" son="+" cont="-" ctype="n" cplace="v" cvox="+" cpal="-"/>
+
+  <!-- Liquids -->
+  <phoneme name="l" vc="-" son="+" cont="+" ctype="l" cor="+" cplace="a" cvox="+"/>
+  <phoneme name="r" vc="-" son="+" cont="+" ctype="l" cor="+" cplace="a" cvox="+" cpal="-"/>
+
+  <!-- Glides -->
+  <phoneme name="j" vc="-" son="+" cont="+" ctype="g" cplace="p" cvox="+" cpal="+"/>
+
+  <!-- Pause -->
+  <phoneme name="pau"/>
+</phonemes>

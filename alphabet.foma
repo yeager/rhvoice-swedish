@@ -1,0 +1,17 @@
+# Swedish alphabet definitions for RHVoice
+# Copyright (C) 2026 Daniel Nylander <daniel@danielnylander.se>
+# License: LGPL-2.1+
+
+define lcVowelLetter a | e | i | o | u | y | å | ä | ö ;
+define ucVowelLetter A | E | I | O | U | Y | Å | Ä | Ö ;
+define lcConsonantLetter b | c | d | f | g | h | j | k | l | m | n | p | q | r | s | t | v | w | x | z ;
+define ucConsonantLetter B | C | D | F | G | H | J | K | L | M | N | P | Q | R | S | T | V | W | X | Z ;
+define VowelLetter lcVowelLetter | ucVowelLetter ;
+define ConsonantLetter lcConsonantLetter | ucConsonantLetter ;
+define Letter VowelLetter | ConsonantLetter ;
+define grapheme lcVowelLetter | lcConsonantLetter ;
+define FrontVowel e | i | y | ä | ö ;
+define pVowel a0 | e0 | i0 | o0 | u0 | y0 | ao0 | ae0 | oe0 | aa0 | ee0 | ii0 | oo0 | uu0 | yy0 | aoo0 | aee0 | oee0 | a1 | e1 | i1 | o1 | u1 | y1 | ao1 | ae1 | oe1 | aa1 | ee1 | ii1 | oo1 | uu1 | yy1 | aoo1 | aee1 | oee1 ;
+define pConsonant b | d | f | g | h | j | k | l | m | n | p | r | s | t | v | ng | sj | tj | rt | rd | rn | rl | rs ;
+define g2pVowels [a:a0] | [e:e0] | [i:i0] | [o:o0] | [u:u0] | [y:y0] | [å:ao0] | [ä:ae0] | [ö:oe0] ;
+define g2pConsonants [b:b] | [c:s] | [d:d] | [f:f] | [g:g] | [h:h] | [j:j] | [k:k] | [l:l] | [m:m] | [n:n] | [p:p] | [q:k] | [r:r] | [s:s] | [t:t] | [v:v] | [w:v] | [z:s] ;

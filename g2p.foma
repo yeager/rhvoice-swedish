@@ -1,0 +1,40 @@
+# Swedish G2P rules for RHVoice
+# Copyright (C) 2026 Daniel Nylander <daniel@danielnylander.se>
+# License: LGPL-2.1+
+
+source alphabet.foma
+
+# Stage 1: Multi-character sequences (longest match first)
+define sjSound [{stj}:sj] | [{skj}:sj] | [{sj}:sj] | [{sch}:sj] | [{sh}:sj] ;
+define tjSound [{tj}:tj] | [{kj}:tj] ;
+define ngSound [{ng}:ng] ;
+define retroflexes [{rt}:rt] | [{rd}:rd] | [{rn}:rn] | [{rl}:rl] | [{rs}:rs] ;
+define doubles [{bb}:b] | [{dd}:d] | [{ff}:f] | [{gg}:g] | [{kk}:k] | [{ll}:l] | [{mm}:m] | [{nn}:n] | [{pp}:p] | [{rr}:r] | [{ss}:s] | [{tt}:t] | [{vv}:v] | [{ck}:k] ;
+define silentInitial [{dj}:j] | [{lj}:j] | [{hj}:j] ;
+define multiCharRules sjSound | tjSound | ngSound | retroflexes | doubles | silentInitial ;
+
+define Stage1 multiCharRules @-> ;
+
+# Stage 2: Context-dependent consonant softening
+define skSoften {sk}:sj -> || _ FrontVowel ;
+define kSoften k:tj -> || _ FrontVowel ;
+define Stage2 skSoften .o. kSoften ;
+
+# Stage 3: Basic single-grapheme mapping
+define basicG2P g2pVowels | g2pConsonants ;
+define Stage3 basicG2P @-> ;
+
+# Stage 4: Vowel lengthening (open syllables)
+define VowelLengthen [a0:aa0] | [e0:ee0] | [i0:ii0] | [o0:oo0] | [u0:uu0] | [y0:yy0] | [ao0:aoo0] | [ae0:aee0] | [oe0:oee0] ;
+define LengthenOpen VowelLengthen -> || _ pConsonant pVowel ;
+define LengthenFinal VowelLengthen -> || _ pConsonant .#. ;
+define LengthenWordFinal VowelLengthen -> || _ .#. ;
+define Stage4 LengthenOpen .o. LengthenFinal .o. LengthenWordFinal ;
+
+# Stage 5: Stress (first vowel gets primary stress)
+define stressMap [a0:a1] | [aa0:aa1] | [e0:e1] | [ee0:ee1] | [i0:i1] | [ii0:ii1] | [o0:o1] | [oo0:oo1] | [u0:u1] | [uu0:uu1] | [y0:y1] | [yy0:yy1] | [ao0:ao1] | [aoo0:aoo1] | [ae0:ae1] | [aee0:aee1] | [oe0:oe1] | [oee0:oee1] ;
+define StressFirst stressMap -> || .#. \pVowel* _ ;
+define Stage5 StressFirst ;
+
+# Full pipeline
+regex Stage1 .o. Stage2 .o. Stage3 .o. Stage4 .o. Stage5 ;

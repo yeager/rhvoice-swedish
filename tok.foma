@@ -1,0 +1,9 @@
+# Swedish tokenization rules for RHVoice
+# Copyright (C) 2026 Daniel Nylander <daniel@danielnylander.se>
+# License: LGPL-2.1+
+
+source alphabet.foma
+
+define Word [grapheme]+ ;
+
+regex Word ;

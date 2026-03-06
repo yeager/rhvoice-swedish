@@ -1,0 +1,174 @@
+# Swedish G2P Rules — Comprehensive Documentation
+# For RHVoice TTS engine
+# Copyright (C) 2026 Daniel Nylander
+#
+# This file documents all grapheme-to-phoneme rules for Swedish.
+# The rules are implemented in g2p.foma for Foma compilation.
+#
+# Phoneme notation uses RHVoice internal names (see phonemes.xml):
+#   Vowels (short/long):
+#     a/aa    = /a/ /aː/     (as in katt/far)
+#     e/ee    = /ɛ/ /eː/     (as in keps/ek)
+#     i/ii    = /ɪ/ /iː/     (as in fisk/bi)
+#     o/oo    = /ɔ/ /uː/     (as in lock/bo)
+#     u/uu    = /ɵ/ /ʉː/     (as in buss/hus)
+#     y/yy    = /ʏ/ /yː/     (as in bygg/by)
+#     ao/aoo  = /ɔ/ /oː/     (as in åtta/åka)  — letter å
+#     ae/aee  = /ɛ/ /ɛː/     (as in häst/ät)   — letter ä
+#     oe/oee  = /œ/ /øː/     (as in stöt/öl)   — letter ö
+#   Consonants:
+#     p b t d k g f v s h m n l r j
+#     sj = /ɧ/   (sje-sound)
+#     tj = /ɕ/   (tje-sound)
+#     ng = /ŋ/   (velar nasal)
+#     rt = /ʈ/   (retroflex stop)
+#     rd = /ɖ/   (voiced retroflex stop)
+#     rn = /ɳ/   (retroflex nasal)
+#     rl = /ɭ/   (retroflex lateral)
+#     rs = /ʂ/   (retroflex fricative)
+#
+# ===================================================================
+# RULE PRIORITY: Rules are applied longest-match-first.
+# Multi-character rules take precedence over single-character rules.
+# ===================================================================
+
+# ===================================================================
+# 1. SJ-SOUND (/ɧ/) — The "sje-ljud"
+# ===================================================================
+# Swedish has multiple spellings for this sound:
+#
+# RULE: stj → sj          Example: stjärna → /ɧɛːɳa/
+# RULE: skj → sj          Example: skjuta → /ɧʉːta/
+# RULE: sj → sj           Example: sjö → /ɧøː/
+# RULE: sk → sj / _FV     Example: sked → /ɧeːd/ (before front vowel)
+# RULE: sch → sj          Example: schema → /ɧeːma/
+# RULE: sh → sj           Example: show → /ɧoː/ (loanwords)
+# RULE: -sion → sj+oo+n   Example: passion → /paɧuːn/
+# RULE: -tion → rs+oo+n   Example: station → /staʂuːn/
+#
+# Front vowels = e, i, y, ä, ö
+
+# ===================================================================
+# 2. TJ-SOUND (/ɕ/) — The "tje-ljud"
+# ===================================================================
+# RULE: tj → tj            Example: tjugo → /ɕʉːgɔ/
+# RULE: kj → tj            Example: kjol → /ɕuːl/
+# RULE: k → tj / _FV       Example: kär → /ɕɛːr/, köpa → /ɕøːpa/
+#                           Example: kilo → /ɕiːlɔ/
+# Note: "k" before back vowels (a, o, u, å) remains /k/
+
+# ===================================================================
+# 3. RETROFLEX CONSONANTS
+# ===================================================================
+# When /r/ precedes a dental consonant, they merge into a retroflex:
+#
+# RULE: rt → rt (/ʈ/)     Example: sort → /soːʈ/
+# RULE: rd → rd (/ɖ/)     Example: bord → /buːɖ/
+# RULE: rn → rn (/ɳ/)     Example: barn → /baːɳ/
+# RULE: rl → rl (/ɭ/)     Example: karl → /kaːɭ/
+# RULE: rs → rs (/ʂ/)     Example: mars → /maːʂ/
+#
+# This also applies across word boundaries in connected speech,
+# but G2P only handles within-word cases.
+
+# ===================================================================
+# 4. NG → /ŋ/ (Velar nasal)
+# ===================================================================
+# RULE: ng → ng (/ŋ/)     Example: ring → /rɪŋ/
+#                          Example: ung → /ɵŋ/
+#                          Example: lång → /lɔŋ/
+# Note: In "nk", the n is also /ŋ/: bank → /baŋk/
+#       (handled by ng rule consuming the n before g,
+#        and nk mapped separately)
+# RULE: nk → ng+k         Example: bank → /baŋk/
+
+# ===================================================================
+# 5. SILENT INITIAL CONSONANTS
+# ===================================================================
+# RULE: dj → j / #_       Example: djur → /jʉːr/
+# RULE: gj → j / #_       Example: gjord → /juːɖ/
+# RULE: lj → j / #_       Example: ljus → /jʉːs/
+# RULE: hj → j / #_       Example: hjälp → /jɛlp/
+# RULE: gn → n / #_       Example: gnida → /niːda/ (debatable)
+
+# ===================================================================
+# 6. G BEFORE FRONT VOWELS
+# ===================================================================
+# "g" can become /j/ before front vowels, particularly in word-final
+# positions and certain morphological contexts:
+#
+# RULE: g → j / _FV#      Example: väg → /vɛːj/ (before front V at end)
+#                          BUT: gärna → /jɛːɳa/ (initial g before ä)
+#
+# This is highly context-dependent. The dictionary handles exceptions.
+
+# ===================================================================
+# 7. VOWEL LENGTH RULES
+# ===================================================================
+# Swedish distinguishes short and long vowels:
+#
+# LONG: In stressed open syllables, or before a single consonant
+#       Example: bil (/biːl/), bo (/buː/), far (/faːr/)
+#
+# SHORT: Before double consonant or consonant cluster
+#        Example: bild (/bɪld/), bott (/bɔt/), katt (/kat/)
+#
+# The doubling of consonant letters signals a short preceding vowel.
+# Double consonant letters are reduced to a single phoneme.
+#
+# RULE: VCC → short V + CC  (CC written as single phoneme from doubles)
+# RULE: VC → long V + C     (in stressed syllable)
+# RULE: V# → long V         (word-final vowel)
+
+# ===================================================================
+# 8. BASIC GRAPHEME-TO-PHONEME MAPPINGS
+# ===================================================================
+# a → a (short) or aa (long)
+# å → ao (short) or aoo (long)
+# ä → ae (short) or aee (long)
+# b → b
+# c → s (before e, i, y) or k (before a, o, u, å)
+# d → d
+# e → e (short) or ee (long)
+# f → f
+# g → g (default)
+# h → h
+# i → i (short) or ii (long)
+# j → j
+# k → k (before back vowels) or tj (before front vowels)
+# l → l
+# m → m
+# n → n
+# o → o (short) or oo (long)
+# ö → oe (short) or oee (long)
+# p → p
+# q → k
+# r → r
+# s → s
+# t → t
+# u → u (short) or uu (long)
+# v → v
+# w → v
+# x → ks
+# y → y (short) or yy (long)
+# z → s
+#
+# Double consonants:
+# bb → b, cc → k, dd → d, ff → f, gg → g, kk → k,
+# ll → l, mm → m, nn → n, pp → p, rr → r, ss → s,
+# tt → t, vv → v
+# ck → k (also indicates short preceding vowel)
+
+# ===================================================================
+# 9. SPECIAL SUFFIXES AND MORPHOLOGY
+# ===================================================================
+# -tion → /ʂuːn/          Example: information → /ɪnfɔrmaʂuːn/
+# -sion → /ɧuːn/          Example: version → /vɛʂuːn/
+# -ig → /ɪj/ or /ɪg/     Example: rolig → /ruːlɪj/
+# -lig → /lɪj/            Example: farlig → /faːɭɪj/
+# -else → /ɛlsɛ/          Example: känselse
+#
+# Prefix stress exceptions:
+# be- → unstressed         Example: betala → /bɛtaːla/
+# för- → unstressed        Example: förstå → /fœʂtoː/
+# ge- → unstressed         Example: gestalt

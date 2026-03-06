@@ -1,0 +1,121 @@
+# Swedish Number Verbalization Rules
+# For RHVoice TTS engine
+# Copyright (C) 2026 Daniel Nylander
+
+# ===================================================================
+# CARDINAL NUMBERS
+# ===================================================================
+
+# 0-19 (unique words):
+# 0  = noll
+# 1  = ett (neuter) / en (common gender)
+# 2  = två
+# 3  = tre
+# 4  = fyra
+# 5  = fem
+# 6  = sex
+# 7  = sju
+# 8  = åtta
+# 9  = nio
+# 10 = tio
+# 11 = elva
+# 12 = tolv
+# 13 = tretton
+# 14 = fjorton
+# 15 = femton
+# 16 = sexton
+# 17 = sjutton
+# 18 = arton (also: aderton)
+# 19 = nitton
+
+# 20-99 (tens + units):
+# 20 = tjugo
+# 30 = trettio (also: tretti)
+# 40 = fyrtio (also: förti)
+# 50 = femtio (also: femti)
+# 60 = sextio (also: sexti)
+# 70 = sjuttio (also: sjutti)
+# 80 = åttio (also: åtti)
+# 90 = nittio (also: nitti)
+#
+# Compound: tens + units (no separator)
+# 21 = tjugoett / tjugoen
+# 35 = trettiofem
+# 99 = nittionio
+
+# 100+ (groups):
+# 100    = hundra (NOT "etthundra")
+# 200    = tvåhundra
+# 1000   = tusen (NOT "etttusen")
+# 2000   = tvåtusen
+# 1000000 = en miljon (common gender!)
+# 2000000 = två miljoner
+# 1000000000 = en miljard
+# 2000000000 = två miljarder
+# 1000000000000 = en biljon
+# 2000000000000 = två biljoner
+
+# ===================================================================
+# GENDER: EN/ETT DISTINCTION
+# ===================================================================
+# Swedish has two grammatical genders affecting the number "1":
+#   "en" = common gender (en-words)
+#   "ett" = neuter gender (ett-words)
+#
+# In TTS, default to "ett" for standalone numbers.
+# "en" is used before miljon, miljard, biljon (which are en-words).
+# 
+# Examples:
+#   1 krona → en krona
+#   1 bord → ett bord
+#   1 miljon → en miljon
+#   21 → tjugoett (default neuter)
+
+# ===================================================================
+# ORDINAL NUMBERS
+# ===================================================================
+# 1st  = första
+# 2nd  = andra
+# 3rd  = tredje
+# 4th  = fjärde
+# 5th  = femte
+# 6th  = sjätte
+# 7th  = sjunde
+# 8th  = åttonde
+# 9th  = nionde
+# 10th = tionde
+# 11th = elfte
+# 12th = tolfte
+# 13th = trettonde
+# 14th = fjortonde
+# 15th = femtonde
+# 16th = sextonde
+# 17th = sjuttonde
+# 18th = artonde
+# 19th = nittonde
+# 20th = tjugonde
+# 21st = tjugoförsta
+# 30th = trettionde
+# 100th = hundrade
+# 1000th = tusende
+
+# ===================================================================
+# DECIMAL NUMBERS
+# ===================================================================
+# Decimal separator is comma in Swedish: 3,14 → "tre komma fjorton"
+# Thousands separator is space or period: 1 000 or 1.000
+
+# ===================================================================
+# SPECIAL SYMBOLS
+# ===================================================================
+# % = procent
+# € = euro
+# $ = dollar
+# £ = pund
+# kr = kronor
+# + = plus
+# - = minus
+# = = lika med
+# × = gånger
+# ÷ = delat med
+# ° = grader
